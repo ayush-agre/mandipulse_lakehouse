@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: weather_daily
+    description: "Daily Maharashtra district weather readings deduplicated from open-Meteo Bronze data"
+    columns:
+      - name: district
+        description: "Standardized Maharastra district name"
+        data_tests:
+          - not_null
+
+      - name: weather_date
+        description: "Observation date (DATE)"
+        data_tests:
+          - not_null
+
+      - name: temp_max_c
+        description: "Daily maximum temprature in Celsius"
+        data_tests:
+          - not_null:
+              config: 
+                severity: warn
+
+      - name: temp_min_c
+        description: "Daily minimum temprature in Celcius"
+        data_tests:
+          - not_null:
+              config: 
+                severity: warn
+
+      - name: rain_mm
+        description: "Daily rainfall in millimeter"
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: mandi_prices
+    description: "Daily Maharashtra mandi commodity prices Standardized via district_mapping seed and deduplicated from AGMARKET Bronze data"
+    columns:
+      - name: arrival_date
+        description: "Market arrival date parsed from dd/MM/yyyy (DATE)" 
+        data_tests:
+          - not_null
+
+      - name: state
+        description: "State name."
+        data_tests:
+          - not_null
+
+      - name: district
+        description: "Standardized Maharashtra district name (joined via district_mapping seed)."
+        data_tests:
+          - not_null
+
+      - name: market
+        description: "APMC market name (with Chattrapati to Chhatrapati spelling fix)."
+        data_tests:
+          - not_null
+
+      - name: commodity
+        description: "Commodity name."
+        data_tests:
+          - not_null
+
+      - name: variety
+        description: "Commodity variety."
+        data_tests:
+          - not_null
+
+      - name: grade
+        description: "Commodity grade."
+        data_tests:
+          - not_null
+
+      - name: min_price
+        description: "Minimum traded price (DECIMAL(12, 2))."
+        data_tests:
+          - not_null
+
+      - name: max_price
+        description: "Maximum traded price (DECIMAL(12, 2))."
+        data_tests:
+          - not_null
+
+      - name: modal_price
+        description: "Most common traded price (DECIMAL(12, 2))."
+        data_tests:
+          - not_null
+
+      - name: updated_at
+        description: "Timestamp when the Silver row was processed."

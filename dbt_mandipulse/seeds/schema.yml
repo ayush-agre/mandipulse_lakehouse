@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: district_mapping
+    description: "Reference mapping from raw AGMARKET district spellings to standardized district names matching weather_daily"
+    columns:
+      - name: raw_district
+        description: "Raw district spelling obseved in Bronze mandi data"
+        data_tests:
+          - not_null
+          - unique
+
+      - name: standard_district
+        description: "Standardized district name matching weather_daily"
+        data_tests:
+          - not_null

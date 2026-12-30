@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: mandi_weather_daily
+    description: "Daily Maharashtra mandi prices left-joined with district weather metrics for price-weather analysis."
+    columns:
+      - name: state
+        description: "State name."
+        data_tests:
+          - not_null
+
+      - name: district
+        description: "Standardized Maharashtra district name (join key)."
+        data_tests:
+          - not_null
+
+      - name: market
+        description: "APMC market name."
+        data_tests:
+          - not_null
+
+      - name: commodity
+        description: "Commodity name."
+        data_tests:
+          - not_null
+
+      - name: variety
+        description: "Commodity variety."
+        data_tests:
+          - not_null
+
+      - name: grade
+        description: "Commodity grade."
+        data_tests:
+          - not_null
+
+      - name: arrival_date
+        description: "Market arrival date (DATE, join key)."
+        data_tests:
+          - not_null
+
+      - name: min_price
+        description: "Minimum traded price (DECIMAL(12, 2))."
+        data_tests:
+          - not_null
+
+      - name: modal_price
+        description: "Most common traded price (DECIMAL(12, 2))."
+        data_tests:
+          - not_null
+
+      - name: max_price
+        description: "Maximum traded price (DECIMAL(12, 2))."
+        data_tests:
+          - not_null
+
+      - name: price_spread
+        description: "Daily price range calculated as max_price minus min_price (DECIMAL)."
+        data_tests:
+          - not_null
+
+      - name: rain_mm
+        description: "Daily rainfall in millimeters (NULL when no matching weather row exists)."
+
+      - name: temp_min_c
+        description: "Daily minimum temperature in Celsius (NULL when no matching weather row exists)."
+
+      - name: temp_max_c
+        description: "Daily maximum temperature in Celsius (NULL when no matching weather row exists)."
+
+      - name: has_weather
+        description: "TRUE when a matching weather_daily row exists for the district and arrival_date."
+        data_tests:
+          - not_null
+
+      - name: gold_updated_at
+        description: "Timestamp when the Gold table was built."
